@@ -104,17 +104,7 @@ function resetImage(){opened=0;revealStep=0;tiles.forEach(t=>t.classList.remove(
 function chooseTeam(t,b){selectedTeam=t;document.querySelectorAll(".teamselect button").forEach(x=>x.classList.remove("active"));b.classList.add("active")}
 
 let fbDbMod=null, roomRefPath="";
-function firebaseConfig(){
-  return {
-    apiKey: "AIzaSyASnMKUfqwQNtgUkcwQpI9oqmlpcfcJ25k",
-    authDomain: "zoom-and-guess-678ae.firebaseapp.com",
-    databaseURL: "https://zoom-and-guess-678ae-default-rtdb.asia-southeast1.firebasedatabase.app",
-    projectId: "zoom-and-guess-678ae",
-    storageBucket: "zoom-and-guess-678ae.firebasestorage.app",
-    messagingSenderId: "721979248207",
-    appId: "1:721979248207:web:213b38f1747ad63de9643a"
-  };
-}
+function firebaseConfig(){return {"apiKey": "AIzaSyBZSibbZxtqtjqHQujNHa0JHpgdQR6pqc0", "authDomain": "tombol-kuis.firebaseapp.com", "databaseURL": "https://tombol-kuis-default-rtdb.asia-southeast1.firebasedatabase.app", "projectId": "tombol-kuis", "storageBucket": "tombol-kuis.firebasestorage.app", "messagingSenderId": "869229168975", "appId": "1:869229168975:web:640a430f6bc27f56305d3a"}}
 function roomPath(code){return "rooms/"+String(code||"ZOOM26").trim().toUpperCase()}
 async function loadFirebase(){
   if(!firebaseApp){
@@ -162,6 +152,34 @@ function applyManualScores(){
     scores[team]=Math.trunc(n);
   }
   renderScores(); publishState(); alert("Skor manual berhasil diterapkan.");
+}
+async function score(delta){
+  const team=window.activeWinner;
+  if(!team){
+    alert("Belum ada tim yang menekan BUZZ. Tunggu sampai nama tim tercepat muncul.");
+    return;
+  }
+  if(delta!==100 && delta!==-50) return;
+  scores[team]=Math.max(0,(Number(scores[team])||0)+delta);
+  renderScores();
+  syncManualScoreInputs();
+  if(delta===100){
+    $("winner").textContent="TIM "+team+" BENAR! +100";
+    await publishState();
+  }else{
+    $("winner").textContent="JAWABAN SALAH — TIM LAIN SILAKAN BUZZ!";
+    window.activeWinner=null;
+    locked=false;
+    await publishState();
+    if(fbReady && fbDbMod && db){
+      try{
+        await fbDbMod.set(fbDbMod.ref(db,roomPath($("roomcode").value)+"/buzzLock"),null);
+      }catch(e){
+        console.warn("Gagal membuka kembali buzzer:",e);
+        alert("Skor sudah dikurangi, tetapi buzzer belum berhasil dibuka: "+e.message);
+      }
+    }
+  }
 }
 function nextRound(){selectRound(Math.min(13,current+1))}
 function previousRound(){selectRound(Math.max(1,current-1))}
