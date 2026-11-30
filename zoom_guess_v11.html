@@ -104,7 +104,17 @@ function resetImage(){opened=0;revealStep=0;tiles.forEach(t=>t.classList.remove(
 function chooseTeam(t,b){selectedTeam=t;document.querySelectorAll(".teamselect button").forEach(x=>x.classList.remove("active"));b.classList.add("active")}
 
 let fbDbMod=null, roomRefPath="";
-function firebaseConfig(){return {"apiKey": "AIzaSyBZSibbZxtqtjqHQujNHa0JHpgdQR6pqc0", "authDomain": "tombol-kuis.firebaseapp.com", "databaseURL": "https://tombol-kuis-default-rtdb.asia-southeast1.firebasedatabase.app", "projectId": "tombol-kuis", "storageBucket": "tombol-kuis.firebasestorage.app", "messagingSenderId": "869229168975", "appId": "1:869229168975:web:640a430f6bc27f56305d3a"}}
+function firebaseConfig(){
+  return {
+    apiKey: "AIzaSyASnMKUfqwQNtgUkcwQpI9oqmlpcfcJ25k",
+    authDomain: "zoom-and-guess-678ae.firebaseapp.com",
+    databaseURL: "https://zoom-and-guess-678ae-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "zoom-and-guess-678ae",
+    storageBucket: "zoom-and-guess-678ae.firebasestorage.app",
+    messagingSenderId: "721979248207",
+    appId: "1:721979248207:web:213b38f1747ad63de9643a"
+  };
+}
 function roomPath(code){return "rooms/"+String(code||"ZOOM26").trim().toUpperCase()}
 async function loadFirebase(){
   if(!firebaseApp){
